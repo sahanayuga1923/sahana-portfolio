@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S. Sahana - Web Developer Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #7244db;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px 50px;
+            color: #ffffff;
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.5);
+        }
+
+        .hero-content h1,
+        .hero-content h2,
+        .hero-content p {
+            color: #ffffff;
+            filter: brightness(1.2);
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-content h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.8s both;
+        }
+
+        .contact-info a {
+            color: #5457c0;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.3s;
+            filter: brightness(1.2);
+            cursor: pointer;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-info a:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s ease 1s both;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        section:nth-child(even) {
+            background: #d5e4f3;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .skill-card h3 {
+            color: #667eea;
+            margin-top: 1rem;
+        }
+
+        .education-timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .education-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s;
+        }
+
+        .education-item:hover {
+            transform: translateX(10px);
+        }
+
+        .education-item h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-item .year {
+            color: #764ba2;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .certifications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .cert-card {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .cert-card:hover {
+            transform: scale(1.05);
+        }
+
+        .cert-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .languages {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .language-item {
+            font-size: 1.2rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
+            color: white;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                right: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0,0,0,0.1);
+                padding: 2rem 0;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content h2 {
+                font-size: 1.3rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">S. Sahana</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>S. Sahana</h1>
+            <h2>Web Developer | Aspiring Full Stack Developer</h2>
+            <p>Passionate about creating responsive and user-friendly web applications. Ready to kickstart my career and contribute to innovative projects.</p>
+            <div class="contact-info">
+                <a href="tel:+919486112834">📞 +91 9486112834</a>
+                <a href="mailto:Sahanayuga1923@gmail.com">📩Sahanayuga1923@gmail.com</a>
+                <a href="https://www.linkedin.com/in/sahana-s-b8233337b" target="_blank">🔗LinkedIn Profile</a>
+            </div>
+            <a href="#contact" class="btn">Get In Touch</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2>Executive Summary</h2>
+            <div class="about-content">
+                <p>I am an enthusiastic and dedicated web developer looking forward to an entry-level position to kickstart my career. Currently pursuing my MCA at Anna University, BIT Campus, I am eager to apply my skills and knowledge to drive success.</p>
+                <p>I can assure you of my professional and personal growth because I have what it takes to forge a successful path for both the company and my future. I am committed to developing my career, contributing to organizational growth, and continuously expanding my knowledge.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML" style="width: 60px; height: 60px;">
+                    <h3>HTML</h3>
+                </div>
+                <div class="skill-card">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" style="width: 60px; height: 60px;">
+                    <h3>CSS</h3>
+                </div>
+                <div class="skill-card">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" style="width: 60px; height: 60px;">
+                    <h3>JavaScript</h3>
+                </div>
+                <div class="skill-card">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="Full Stack" style="width: 60px; height: 60px;">
+                    <h3>Full Stack Fundamentals</h3>
+                </div>
+                <div class="skill-card">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" style="width: 60px; height: 60px;">
+                    <h3>GitHub</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="container">
+            <h2>Education</h2>
+            <div class="education-timeline">
+                <div class="education-item">
+                    <div class="year">2025 - Current</div>
+                    <h3>Master of Computer Applications (MCA)</h3>
+                    <p>Anna University, BIT Campus, Tiruchirappalli</p>
+                </div>
+                <div class="education-item">
+                    <div class="year">2022 - 2025</div>
+                    <h3>Bachelor of Computer Applications (BCA)</h3>
+                    <p>A. Veeriya Vandayar Memorial Sri Pushpam College, Thanjavur</p>
+                </div>
+                <div class="education-item">
+                    <div class="year">2021 - 2022</div>
+                    <h3>Higher Secondary Certificate (HSC)</h3>
+                    <p>St. Gabriel's Girls Higher Secondary School, Thanjavur</p>
+                </div>
+                <div class="education-item">
+                    <div class="year">2019 - 2020</div>
+                    <h3>Secondary School Leaving Certificate (SSLC)</h3>
+                    <p>St. Mary's Matriculation School, Thanjavur</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications">
+        <div class="container">
+            <h2>Certifications & Training</h2>
+            <div class="certifications-grid">
+                <div class="cert-card">
+                    <h3>Full Stack Development</h3>
+                    <p>Novitech R&D</p>
+                    <p>30 Days Webinar</p>
+                </div>
+                <div class="cert-card">
+                    <h3>HTML Certification</h3>
+                    <p>SoloLearn</p>
+                </div>
+                <div class="cert-card">
+                    <h3>CSS Certification</h3>
+                    <p>SoloLearn</p>
+                </div>
+                <div class="cert-card">
+                    <h3>JavaScript Certification</h3>
+                    <p>Udemy</p>
+                </div>
+                <div class="cert-card">
+                    <h3>Data Analysis</h3>
+                    <p>30 Days Webinar</p>
+                </div>
+                <div class="cert-card">
+                    <h3>Cyber Security</h3>
+                    <p>Boot Camp</p>
+                </div>
+                <div class="cert-card">
+                    <h3>GitHub</h3>
+                    <p>1 Hour Webinar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="languages">
+        <div class="container">
+            <h2>Languages</h2>
+            <div class="languages">
+                <div class="language-item">Tamil</div>
+                <div class="language-item">English</div>
+                <div class="language-item">Hindi</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2>Let's Connect</h2>
+            <div class="about-content">
+                <p style="font-size: 1.2rem; margin-bottom: 2rem;">I'm excited to explore opportunities in web development. Feel free to reach out!</p>
+                <div class="contact-info" style="color: #333; display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="tel:+919486112834" style="color: #667eea; text-decoration: none; cursor: pointer; transition: all 0.3s;">📞 +91 9486112834</a>
+                    <a href="mailto:Sahanayuga1923@gmail.com" style="color: #667eea; text-decoration: none; cursor: pointer; transition: all 0.3s;">📩Sahanayuga1923@gmail.com</a>
+                    <a href="https://www.linkedin.com/in/sahana-s-b8233337b" target="_blank" rel="noopener noreferrer" style="color: #667eea; text-decoration: none; cursor: pointer; transition: all 0.3s;">🔗 LinkedIn Profile</a>
+                </div>
+                <p style="margin-top: 2rem;">📍 24/27, Rettai Street, Ayyampet, Thanjavur-614201</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 S. Sahana. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
